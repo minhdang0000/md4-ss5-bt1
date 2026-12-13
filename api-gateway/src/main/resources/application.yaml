@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: api-gateway
+  # bình thường mặc định là đồng bộ
+  # phải chuyển đổi type về reactive thì mới chạy được (bất đồng bộ)
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      routes:
+        - id: customer-service-route
+          uri: http://localhost:8081
+          predicates:
+              - Path=/api/v1/customers/**
+       # biến đổi danh sach service id từ eureka server về thành in thường
+#          routes:
+#            - id: department-service
+#              uri: lb://department-service
+#              predicates:
+#                - Path=/api/v1/departments/**
+#              filters:
+#                - AddRequestHeader=X-Source, gateway
+#                - AddResponseHeader=X-Handled-By, edge-gateway
+#            - id:
+#              uri:
+#              predicates:
+#                - Path=
+#              filters:
+#            -
+
+server:
+  port: 8079
+
